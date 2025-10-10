@@ -1,4 +1,8 @@
-export type Rarity = "common" | "uncommon" | "rare" | "epic" | "legendary";
+﻿export type Rarity = "common" | "uncommon" | "rare" | "epic" | "legendary";
+
+export type TokenStandard = "erc721" | "erc1155" | "unknown";
+
+export type NftSource = "wallet" | "demo";
 
 export interface NftItem {
   id: string;
@@ -6,6 +10,13 @@ export interface NftItem {
   image: string;
   rarity: Rarity;
   estValueMon: number;
+  contractAddress?: string;
+  tokenId?: string;
+  tokenStandard?: TokenStandard;
+  chainId?: number;
+  quantity?: number;
+  metadataUri?: string;
+  source?: NftSource;
 }
 
 export interface User {
@@ -31,6 +42,10 @@ export interface CaseAuction {
   highestBidderId?: string;
   status: "live" | "ended";
   evMon: { exact: number; rarityBaseline: number };
+  chainId?: number;
+  vaultId?: string;
+  vaultContractAddress?: string;
+  source?: NftSource;
 }
 
 export interface Bid {

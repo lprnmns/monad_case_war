@@ -61,12 +61,12 @@ contract NFTVaultFactory is Ownable {
      */
     function createVault(
         string memory _title,
-        string[] memory _nftContracts,
+        VaultNftItem[] memory _nftItems,
         uint256 _minPriceMon,
         uint256 _durationMinutes
     ) external returns (uint256 newVaultId) {
         require(bytes(_title).length > 0, "Title cannot be empty");
-        require(_nftContracts.length > 0, "Must select at least one NFT");
+        require(_nftItems.length > 0, "Must select at least one NFT");
         require(_minPriceMon > 0, "Minimum price must be greater than 0");
         require(
             _durationMinutes == 5 || _durationMinutes == 15 || 
@@ -91,7 +91,7 @@ contract NFTVaultFactory is Ownable {
             vaultAddress: vaultAddress,
             creator: msg.sender,
             title: _title,
-            nftContracts: _nftContracts,
+            nftItems: _nftItems,
             minPriceMon: _minPriceMon,
             durationMinutes: _durationMinutes,
             createdAt: block.timestamp,

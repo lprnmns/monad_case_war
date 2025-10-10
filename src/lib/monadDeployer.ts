@@ -1,4 +1,5 @@
 import { ethers } from 'ethers';
+import type { NftSource, TokenStandard } from "../types";
 import { autoAuctionManager } from './autoAuctionManager';
 
 // Monad Testnet Configuration
@@ -210,11 +211,17 @@ interface CreateVaultParams {
     id: string;
     name: string;
     rarity: string;
+    contractAddress?: string;
+    tokenId?: string;
+    tokenStandard?: TokenStandard;
+    chainId?: number;
+    quantity?: number;
+    source?: NftSource;
   }>;
   minPrice: number;
   duration: 5 | 15 | 30 | 60;
-  treasuryAddress?: string; // Added treasury address
-  playerAddress?: string;   // Added player address
+  treasuryAddress?: string;
+  playerAddress?: string;
 }
 
 interface DeploymentResult {
@@ -337,8 +344,14 @@ export class MonadContractDeployer {
       }
 
       // Parametreleri hazırla
+      const nftTokenIds = params.selectedNFTs.map((item) => item.tokenId ?? null);
+      const nftStandards = params.selectedNFTs.map((item) => item.tokenStandard ?? 'unknown');
+      const nftSources = params.selectedNFTs.map((item) => item.source ?? 'demo');
+
       const nftContracts = this.generateNFTContracts(params.selectedNFTs);
       
+      console.debug('Vault NFT payload', { nftContracts, nftTokenIds, nftStandards, nftSources });
+
       // Treasury address - env'den al veya default kullan
       const treasuryAddress = params.treasuryAddress || 
                              import.meta.env.VITE_TREASURY_CONTRACT_ADDRESS || 

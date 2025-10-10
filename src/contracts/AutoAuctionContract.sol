@@ -13,12 +13,17 @@ import "@openzeppelin/contracts/utils/math/SafeMath.sol";
 contract AutoAuctionContract is ReentrancyGuard, Ownable {
     using SafeMath for uint256;
 
+    struct NFTItem {
+        address contractAddress;
+        uint256 tokenId;
+    }
+
     struct Auction {
         uint256 id;
         address creator;
         address treasuryAddress; // Kasa contract address
         string title;
-        string[] nftContracts;
+        NFTItem[] nftItems;
         uint256 minPrice;
         uint256 currentPrice;
         uint256 increment;
@@ -76,21 +81,21 @@ contract AutoAuctionContract is ReentrancyGuard, Ownable {
      * @dev Create a new auction
      * @param _treasuryAddress The treasury (kasa) contract address
      * @param _title Auction title
-     * @param _nftContracts Array of NFT contract addresses
+     * @param _nftItems Array of NFT metadata
      * @param _minPrice Minimum starting price
      * @param _durationMinutes Auction duration in minutes
      */
     function createAuction(
         address _treasuryAddress,
         string memory _title,
-        string[] memory _nftContracts,
+        NFTItem[] memory _nftItems,
         uint256 _minPrice,
         uint256 _durationMinutes
     ) external returns (uint256) {
         require(_treasuryAddress != address(0), "Invalid treasury address");
         require(_minPrice > 0, "Minimum price must be greater than 0");
         require(_durationMinutes > 0, "Duration must be greater than 0");
-        require(_nftContracts.length > 0, "Must have at least one NFT contract");
+        require(_nftItems.length > 0, "Must supply at least one NFT");
 
         _auctionIdCounter++;
         uint256 auctionId = _auctionIdCounter;
@@ -100,7 +105,7 @@ contract AutoAuctionContract is ReentrancyGuard, Ownable {
             creator: msg.sender,
             treasuryAddress: _treasuryAddress,
             title: _title,
-            nftContracts: _nftContracts,
+            nftItems: _nftItems,
             minPrice: _minPrice,
             currentPrice: _minPrice,
             increment: _minPrice.div(10), // 10% of min price as increment
@@ -216,7 +221,7 @@ contract AutoAuctionContract is ReentrancyGuard, Ownable {
         address creator,
         address treasuryAddress,
         string memory title,
-        string[] memory nftContracts,
+        NFTItem[] memory nftItems,
         uint256 minPrice,
         uint256 currentPrice,
         uint256 endTime,
@@ -232,7 +237,7 @@ contract AutoAuctionContract is ReentrancyGuard, Ownable {
             auction.creator,
             auction.treasuryAddress,
             auction.title,
-            auction.nftContracts,
+            auction.nftItems,
             auction.minPrice,
             auction.currentPrice,
             auction.endTime,

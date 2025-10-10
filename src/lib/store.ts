@@ -1,4 +1,4 @@
-import { create } from "zustand";
+﻿import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import {
   CaseAuction,
@@ -65,12 +65,18 @@ export const useStore = create<StoreState>()(
         const startTs = Date.now();
         const endTs = startTs + duration * 60 * 1000;
 
+        const normalizedItems = items.map((item) => ({
+          ...item,
+          source: item.source ?? (item.contractAddress ? "wallet" : "demo"),
+        }));
+        const isWalletSource = normalizedItems.some((item) => item.source === "wallet");
+
         const newAuction: CaseAuction = {
           id: auctionId,
           title,
           cover,
           seller: get().currentUser,
-          items,
+          items: normalizedItems,
           summary,
           minPriceMon: minPrice,
           incrementMon: 1,
@@ -78,8 +84,10 @@ export const useStore = create<StoreState>()(
           startTs,
           endTs,
           currentPriceMon: minPrice,
-          status: "live",
+          status: \"live\",
           evMon: { exact: exactEV, rarityBaseline: rarityBaselineEV },
+          chainId: normalizedItems[0]?.chainId,
+          source: isWalletSource ? "wallet" : "demo",
         };
 
         set((state) => ({
@@ -189,3 +197,4 @@ export const useStore = create<StoreState>()(
     }
   )
 );
+

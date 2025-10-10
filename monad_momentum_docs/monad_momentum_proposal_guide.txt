@@ -1,0 +1,54 @@
+# Proposal Guide
+
+This guide will help you prepare your proposal for the Monad Momentum program.
+
+## What We Want to Understand
+
+- **Your Overall Growth Strategy** - How you think about user acquisition and retention
+- **A Specific Incentives Campaign** - A targeted, time-bound campaign you propose to run with our matched incentives (with clear start/end dates and budget)
+
+## Suggested Proposal Structure
+
+Your proposal should address the sections below (1-5). The questions in each section are provided as guidance only, and you do not need to copy-paste them into your proposal.
+
+Format your proposal as a Google Doc and submit the link through the Monad Momentum Application form.
+
+- **1**. **Campaign Design**
+    - What specific user segments are you targeting, and why are they the right fit for your product?
+    - What channels and mechanics will you use to reach them?
+    (e.g., liquidity mining, trading rewards, influencer partnerships, paid acquisition, on-chain campaigns)
+    - What's your proposed campaign timeline and budget breakdown?
+    (Start date, duration, team contribution amount, requested Monad Foundation match amount)
+    - How will you execute this campaign?
+    (Specific pools, eligible assets, resource allocation, operational plan)
+    - What makes your approach more efficient or defensible than competitors?
+    (Consider: unique audience access, distribution advantages, product-market fit, timing)
+- **2. Anti-Gaming Measures**
+    - What safeguards exist to ensure incentives reach organic users (sybil/bot prevention)?
+    - How will you identify and prevent wash trading / artificial volume / similar inflated metrics?
+- **3. Retention Mechanics**
+    - How do you define an "active" or "retained" user for your product?
+    - What’s your plan to transition users from incentive-driven to organic usage?
+- **4. Budget Breakdown and Rationale**
+    - What amount and type of incentives is your team putting up and why? 
+    If your team plans to use XP/points as incentives, demonstrate how these will convert to your future token and outline conversion values using conservative estimates.
+    - Different acquisition channels may require separate types of incentives.
+    - What amount of incentives are you requesting from Monad Foundation?
+    - What internal resources (beyond capital) will you dedicate to this campaign?
+- **5. Success Metrics & Measurement**
+    - Review the [Incentive Design Framework](https://www.notion.so/26f6367594f280cd9bd5dd5b48be6fb2?pvs=21) in full
+    - What are your primary KPIs, and why did you choose them?
+    - **Month 1 targets**: What specific metrics do you aim to hit at the 30-day mark?
+        - **Important: Your proposal must include specific metrics and targets, with particular focus on its first milestone (first month).** At the first milestone mark, we will evaluate performance and decide whether to continue, adjust, or modify the campaign based on real data.
+    - **Post-Month 1**: While focus is on the first month, what's your vision for months 2-3 if performance merits continuation?
+    - How will you track and report progress?
+    - What early warning signals would indicate the need to adjust your strategy?
+
+---
+
+## Final Notes
+
+- Be realistic with projections. We prefer honest targets you can hit over aggressive numbers you'll miss.
+- We evaluate contributions relative to team circumstances - we understand bootstrapped teams operate differently than funded ones, and exceptions can be made to accommodate promising proposals from bootstrapped teams.
+- If not selected for the initial Wave 1, teams can apply to future waves of the Monad Momentum Program.
+- The Monad Foundation reserves the right to modify terms of the Monad Momentum program or cease incentives at any point at its discretion.

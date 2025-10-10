@@ -49,6 +49,20 @@ export const translations = {
         30: "30 dakika",
         60: "1 saat",
       },
+      tabs: {
+        wallet: "Cüzdaným",
+        demo: "Demo NFT'ler",
+      },
+      messages: {
+        walletConnect: "Kendi NFT'lerini kasaya eklemek için cüzdanýný baðla.",
+        walletError: "Cüzdan NFT'leri alýnamadý. Lütfen tekrar dene.",
+        noNfts: "Henüz listelenecek NFT bulunmuyor.",
+      },
+      actions: {
+        connectWallet: "Cüzdaný Baðla",
+        refresh: "Yenile",
+        retry: "Tekrar Dene",
+      },
     },
     reveal: {
       title: "KazandÄ±ÄŸÄ±n NFT'ler",
@@ -151,6 +165,20 @@ export const translations = {
         15: "15 minutes",
         30: "30 minutes",
         60: "1 hour",
+      },
+      tabs: {
+        wallet: "My NFTs",
+        demo: "Demo Library",
+      },
+      messages: {
+        walletConnect: "Connect your wallet to add your own NFTs to the vault.",
+        walletError: "Failed to load wallet NFTs. Please try again.",
+        noNfts: "No NFTs available to display yet.",
+      },
+      actions: {
+        connectWallet: "Connect Wallet",
+        refresh: "Refresh",
+        retry: "Retry",
       },
     },
     reveal: {

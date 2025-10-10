@@ -1,0 +1,15 @@
+﻿## Wallet-based Vault Creation
+
+### Phase 1 – Foundations (types, UX, networking)
+1. Extend shared types (`NftItem`, `CaseAuction`) with on-chain metadata fields.
+2. Add a wallet NFT fetcher service + React hook, leveraging Privy identity and Monad indexer with graceful fallback.
+3. Update CreateAuctionPage UI to show wallet NFTs and demo NFTs in separate tabs, with clear loading/empty states.
+
+### Phase 2 – On-chain integration
+4. Refactor contracts (`AutoAuctionContract.sol`, `NFTVaultFactory.sol`) to accept explicit NFT structs (contract + tokenId) and store references.
+5. Update monadDeployer to submit real NFT selections, handle approvals (`setApprovalForAll`) before deployment.
+6. Adjust store logic to persist real NFT metadata; ensure reveal/profile consume new fields.
+
+### Phase 3 – Validation and docs
+7. Implement tests/manual scripts for wallet NFT fetching, approval flow, and failure scenarios.
+8. Document new env variables, wallet requirements, and user flow updates.
